@@ -1,0 +1,25 @@
+table 'dw dim_linea'
+	lineageTag: 82d0023e-a8e7-4d66-a8cc-289659962eaa
+
+	column linea_servicio
+		dataType: string
+		lineageTag: 8dc3b19d-162f-44db-9914-1c14d78ef0f6
+		summarizeBy: none
+		sourceColumn: linea_servicio
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_linea' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "metroMed_dw"),
+				    dw_dim_linea = Origen{[Schema="dw",Item="dim_linea"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dw_dim_linea,{"linea_servicio"})
+				in
+				    #"Otras columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

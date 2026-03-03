@@ -1,0 +1,54 @@
+table 'dw fact_afluencia'
+	lineageTag: b82a1f05-a2e2-42ce-958d-7b25b3453fb6
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8c8103cf-f20d-4588-90c3-135b951f3ca3
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column id_linea
+		dataType: string
+		lineageTag: 534d9e7b-6ab9-4e5f-bbc0-93e2e7f02b98
+		summarizeBy: none
+		sourceColumn: id_linea
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: 19afe663-5d93-4b7a-bf35-b1cafc6088bf
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column pasajeros
+		dataType: int64
+		formatString: 0
+		lineageTag: ca5404ce-b7d0-43e4-8ca3-c07fa6a13f1f
+		summarizeBy: sum
+		sourceColumn: pasajeros
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw fact_afluencia' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "metroMed_dw"),
+				    dw_fact_afluencia = Origen{[Schema="dw",Item="fact_afluencia"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dw_fact_afluencia,{"pasajeros", "hora", "id_linea", "fecha"})
+				in
+				    #"Otras columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

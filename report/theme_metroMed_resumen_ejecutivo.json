@@ -1,0 +1,111 @@
+{
+  "name": "metroMed_resumen_ejecutivo",
+  "dataColors": [
+    "#58A73A",
+    "#29521C",
+    "#FBC500",
+    "#8BC34A",
+    "#1F3B18"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#111716",
+  "tableAccent": "#58A73A",
+  "good": "#58A73A",
+  "neutral": "#29521C",
+  "bad": "#111716",
+  "maximum": "#58A73A",
+  "center": "#29521C",
+  "minimum": "#1F3B18",
+  "null": "#BFBFBF",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29521C",
+      "fontSize": 13
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29521C",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#111716",
+      "fontSize": 10
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#29521C",
+      "fontSize": 26
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#29521C"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#111716"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#29521C"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#111716"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#29521C"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#111716"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#29521C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

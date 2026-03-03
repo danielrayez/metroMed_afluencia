@@ -1,0 +1,31 @@
+table _medidas
+	lineageTag: 8efa52a0-983f-46a2-8dc4-c81046220db5
+
+	measure 'Total pasajeros' = ```
+			
+			
+			SUM( 'dw fact_afluencia'[pasajeros] ) 
+			```
+		formatString: #,0
+		lineageTag: 652e7300-e06d-42d8-8a2e-f65b43a67ef1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 5c435a92-7dc0-4e0e-a496-b95a5a7ea029
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 481e648d40af4092ad2f6502dcd03526
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

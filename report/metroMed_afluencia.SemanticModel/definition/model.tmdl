@@ -1,0 +1,22 @@
+model Model
+	culture: es-MX
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["dw dim_calendar","dw dim_linea","dw fact_afluencia","dw dim_hora"]
+
+ref table 'dw dim_calendar'
+ref table 'dw dim_linea'
+ref table 'dw fact_afluencia'
+ref table 'dw dim_hora'
+ref table _medidas
+
+ref cultureInfo es-MX
+

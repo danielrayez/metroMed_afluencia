@@ -1,0 +1,36 @@
+table 'dw dim_hora'
+	lineageTag: 0dd2c9a1-97ff-4257-ae6d-e73bfa8b57f9
+
+	column hora
+		dataType: int64
+		formatString: 0
+		lineageTag: d13aef98-915e-4856-b3e1-22e31c3e8964
+		summarizeBy: none
+		sourceColumn: hora
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column franja
+		dataType: string
+		lineageTag: c8d7eb57-0a71-4fdf-be06-323f66d7320e
+		summarizeBy: none
+		sourceColumn: franja
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_hora' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "metroMed_dw"),
+				    dw_dim_hora = Origen{[Schema="dw",Item="dim_hora"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dw_dim_hora,{"franja", "hora"})
+				in
+				    #"Otras columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

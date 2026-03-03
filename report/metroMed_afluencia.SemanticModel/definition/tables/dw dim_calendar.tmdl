@@ -1,0 +1,81 @@
+table 'dw dim_calendar'
+	lineageTag: e8e186dd-c2bb-4cf2-aa7f-130ad32fbcc4
+	dataCategory: Time
+
+	column fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 47d78685-e695-4ec1-835f-7fa73527a041
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 96f169d7-1d67-4dd3-a39e-532171054941
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: d6c4d8a5-5f70-4845-af3b-08bc8e6652c3
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_nombre
+		dataType: string
+		lineageTag: f43bda68-fd77-4e52-ac18-11febfc2f33b
+		summarizeBy: none
+		sourceColumn: mes_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: 93501dd1-0cff-41d3-855e-0106dbb97998
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_nombre
+		dataType: string
+		lineageTag: 160037ab-7aff-4953-bab7-aad46fbdd9bc
+		summarizeBy: none
+		sourceColumn: dia_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_dia
+		dataType: string
+		lineageTag: 60626307-5155-4026-ad27-ff42e2016371
+		summarizeBy: none
+		sourceColumn: tipo_dia
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw dim_calendar' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "metroMed_dw"),
+				    dw_dim_calendar = Origen{[Schema="dw",Item="dim_calendar"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(dw_dim_calendar,{"tipo_dia", "dia_nombre", "dia", "mes_nombre", "mes", "anio", "fecha"})
+				in
+				    #"Otras columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+
